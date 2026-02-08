@@ -1,0 +1,41 @@
+pipeline {
+
+    agent any
+
+
+
+    stages {
+
+        stage('Checkout') {
+
+            steps {
+
+                git 'https://github.com/prudhvi964/html-devops-project.git'
+
+            }
+
+        }
+
+
+
+        stage('Deploy') {
+
+            steps {
+
+                sh '''
+
+                sudo cp index.html /var/www/html/index.html
+
+                sudo chmod 644 /var/www/html/index.html
+
+                '''
+
+            }
+
+        }
+
+    }
+
+}
+
+
